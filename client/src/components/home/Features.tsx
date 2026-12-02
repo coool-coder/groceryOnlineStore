@@ -5,16 +5,18 @@ const Features = () => {
     <section className="bg-white py-5 border border-app-border/80 rounded-xl">
         <div className= "mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {heroSectionData.hero_features.map(({ icon: Icon, title, desc }) => (
-                    <div key={title} className="flex items-center gap-3">
-                        <Icon aria-hidden="true" className="size-5 shrink-0 text-app-green" />
+                {heroSectionData.hero_features.map((feature, i) => (
+                    <div key={i} className="flex items-center gap-3 py-3">
+                        <div className="size-10 rounded-lg bg-app-cream flex-center shirnk-0">
+                            <feature.icon className="size-5"/>
+                        </div>
                         <div>
-                            <h3 className="font-semibold">{title}</h3>
-                            <p className="text-sm">{desc}</p>
+                            <p className="text-sm font-semibold text-app-green">{feature.title}</p>
+                            <p className="text-xs text-app-text-light">{feature.desc}</p>
                         </div>
                     </div>
                 ))}
-            </div>
+             </div>
         </div>
       
     </section>

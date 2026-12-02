@@ -1,5 +1,5 @@
 import { LeafIcon } from "lucide-react";
-import { assets } from "../../assets/assets";
+import { assets, heroSectionData } from "../../assets/assets";
 import { Link } from "react-router-dom";
 
 const Hero = () => {
@@ -21,7 +21,7 @@ const Hero = () => {
             Produce
           </h1>
           <p className="text-base text-white/70 leading-relaxed mb-8 max-w-md">
-            {/* {heroSectionData.description} */}
+            {heroSectionData.description}
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
