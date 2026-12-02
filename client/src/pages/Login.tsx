@@ -1,5 +1,5 @@
 import { useState } from "react";
-import homepageHero from "../assets/images/hero/homepageHero.webp";
+import { assets } from "../assets/assets";
 import { Link } from "react-router-dom";
 import {
   BikeIcon,
@@ -27,7 +27,7 @@ const Login = () => {
       {/* Left Side */}
       <div className="hidden lg:flex lg:w-1/2 bg-app-green relative items-center justify-center">
         <img
-          src={homepageHero}
+          src={assets.hero_bg}
           alt=""
           className="absolute inset-0 object-cover h-full bg-center opacity-10"
         />
