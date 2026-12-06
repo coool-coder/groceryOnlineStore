@@ -1,12 +1,10 @@
 import { useState } from "react";
-import { assets } from "../assets/assets";
+import { footerData, heroSectionData } from "../assets/assets";
 import { Link } from "react-router-dom";
 import {
   BikeIcon,
   Loader2Icon,
-  Lock,
   LockIcon,
-  Mail,
   MailIcon,
   UserIcon,
 } from "lucide-react";
@@ -27,17 +25,16 @@ const Login = () => {
       {/* Left Side */}
       <div className="hidden lg:flex lg:w-1/2 bg-app-green relative items-center justify-center">
         <img
-          src={assets.hero_bg}
+          src={heroSectionData.hero_image}
           alt=""
           className="absolute inset-0 object-cover h-full bg-center opacity-10"
         />
         <div className="relative text-center px-12">
           <h2 className="text-4xl font-semibold text-white mb-4">
-            Welcome back to Greenland
+            Welcome to {footerData.brand.name}
           </h2>
           <p className="text-white/60 font-serif text-xl max-w-sm mx-auto">
-            Fresh produce, straight from the farm to your table. Experience the
-            taste of nature with our locally sourced fruits and vegetables.
+            {footerData.brand.description}
           </p>
         </div>
       </div>
@@ -49,8 +46,8 @@ const Login = () => {
           <div className="text-center mb-8">
             <Link to="/" className="inline-flex items-center gap-2 mb-6">
               <BikeIcon className="size-8 text-app-green" />
-              <span className="text-2xl font-semibold text-app-grren">
-                Greenland
+              <span className="text-2xl font-semibold text-app-green">
+                {footerData.brand.name}
               </span>
             </Link>
             <h1 className="text-2xl font-semibold text-app-green mb-2">
