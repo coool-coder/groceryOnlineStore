@@ -67,18 +67,31 @@ const Footer = () => {
               {footerData.contact.map((contact, index) => {
                 const Icon = contact.icon;
                 return (
-                  <li key={index} className="flex gap-3 text-sm text-white/70 py-1.5">
+                  <li
+                    key={index}
+                    className="flex gap-3 text-sm text-white/70 py-1.5">
                     <Icon className="size-4 text-white" /> {contact.text}
                   </li>
                 );
               })}
             </ul>
           </div>
-          <div></div>
         </div>
 
         {/* bottom */}
+
+       
       </div>
+       <div className="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-white-50">{footerData.bottom.copyright}</p>
+          <div className="flex gap-4">
+            {footerData.bottom.links.map((link, index) => (
+              <a key={index} href={link.href} className="text-xs text-white/50 hover:text-white/90">
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
     </footer>
   );
 };
