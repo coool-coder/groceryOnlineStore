@@ -15,10 +15,11 @@ import {
 import { useState } from "react";
 import { dummyCartData, footerData } from "../assets/assets";
 import { Link, useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 const Navbar = () => {
   const user: any = null;
-  const cartCount = dummyCartData.reduce((count, item) => count + item.quantity, 0);
+  const {cartCount, setIsCartOpen} = useCart(); 
   const [searchQuery, setSearchQuery] = useState("");
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const navigate = useNavigate();

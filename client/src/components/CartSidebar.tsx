@@ -132,7 +132,6 @@ const CartSidebar = () => {
                 ) : (
                   `${currency}${deliveryFee.toFixed(2)}`
                 )}
-                {cartTotal.toFixed(2)}
               </span>
             </div>
             {deliveryFee > 0 && (

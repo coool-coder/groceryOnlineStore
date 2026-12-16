@@ -1,14 +1,17 @@
 import { useNavigate } from "react-router-dom";
 import type { Product } from "../types/index";
 import { PlusIcon, Star } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 interface Props {
   product: Product;
 }
+
 const ProductCard = ({ product }: Props) => {
+
   const currencySymbol = import.meta.env.VITE_CURRENCY_SYMBOL || "$";
 
-  const { addToCart } = { addToCart: (_data: any) => {} };
+  const { addToCart } = useCart();
 
   const navigate = useNavigate();
   return (
