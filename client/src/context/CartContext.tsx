@@ -1,10 +1,11 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState, useContext } from "react";
+import type { ReactNode } from "react";
 import type { Product, CartItem } from "../types";
 
 interface CartContextType {
   items: CartItem[];
   addToCart: (product: Product, quantity?: number) => void;
-  removeFromCart: (productId: string, quantity: number) => void;
+  removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
   cartCount: number;
@@ -15,8 +16,9 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-export function CartProvider({ children: { children: ReactNode } }) {
-  const [items, setItems] = useState<CartItem>(() => {
+export function CartProvider({ children }: { children: ReactNode }) {
+  
+  const [items, setItems] = useState<CartItem[]>(() => { // setItems will 
     const saved = localStorage.getItem("app_cart");
     return saved ? JSON.parse(saved) : [];
   });
@@ -32,13 +34,13 @@ export function CartProvider({ children: { children: ReactNode } }) {
       const existing = prev.find((item) => item.product._id === product._id);
       if (existing) {
         return prev.map(
-          (item =
+          (item) =>
             item.product._id === product._id
               ? {
-                  ...items,
-                  quantity: items.quantity + quantity,
+                  ...item,
+                  quantity: item.quantity + quantity,
                 }
-              : item),
+              : item,
         );
       }
       return [...prev, { product, quantity }];
@@ -67,29 +69,37 @@ export function CartProvider({ children: { children: ReactNode } }) {
     );
   };
 
-  const clearCart = ()=> {
-    setItems([])
-    setIsCartOpen(false)
-  }
+  const clearCart = () => {
+    setItems([]);
+    setIsCartOpen(false);
+  };
 
-  const cartCount = items.reduce((sum,item)=> sum+item.quantity, 0)
-  const cartTotal = items.reduce((sum,item)=> sum+item.product.price * item.quantity, 0)
+  const cartCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  const cartTotal = items.reduce(
+    (sum, item) => sum + item.product.price * item.quantity,
+    0,
+  );
 
-  return <CartContext.Provider value={{
-    items,
-    addToCart,
-    removeFromCart,
-    updateQuantity,
-    clearCart,
-    cartCount,
-    cartTotal,
-    isCartOpen,
-    setIsCartOpen
-  }}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider
+      value={{
+        items,
+        addToCart,
+        removeFromCart,
+        updateQuantity,
+        clearCart,
+        cartCount,
+        cartTotal,
+        isCartOpen,
+        setIsCartOpen,
+      }}>
+      {children}
+    </CartContext.Provider>
+  );
 }
 
 export function useCart() {
   const context = useContext(CartContext);
-  if (!context) throw new Error("useCart must be used withi CartProvider");
+  if (!context) throw new Error("useCart must be used within CartProvider");
   return context;
 }
