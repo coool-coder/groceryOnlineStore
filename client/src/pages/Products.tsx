@@ -1,10 +1,135 @@
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import type { Product } from "../types";
+import { categoriesData, dummyAddressData } from "../assets/assets";
+import { ChevronDown, Home, SlidersHorizontalIcon } from "lucide-react";
 
 const Products = () => {
-  return (
-    <div>
-      products
-    </div>
-  )
-}
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [products, setProducts] = useState<Product[]>([]);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
-export default Products
+  const category = searchParams.get("category") || "";
+  const organic = searchParams.get("organic") || "";
+  const sort = searchParams.get("sort") || "";
+  const page = Number(searchParams.get("page")) || 1;
+  const mainPrice = searchParams.get("mainPrice") || "";
+  const maxPrice = searchParams.get("maxPrice") || "";
+
+  const fetchProducts = async () => {
+    setLoading(true);
+    setProducts(
+      dummyAddressData.filter(
+        (prod) => prod.category === category || category === "",
+      ),
+    );
+    setLoading(false);
+  };
+  //
+  const updateFilter = (key: string, value: string) => {
+    const newParams = new URLSearchParams(searchParams);
+    if (value) {
+      newParams.set(key, value);
+    } else {
+      newParams.delete(key);
+    }
+    if (key !== "page") {
+      newParams.delete("page");
+    }
+    setSearchParams(newParams);
+  };
+
+  const clearFilter = () => setSearchParams({});
+
+  const activeCategory = categoriesData.find((c) => c.slug === category);
+  const hasFilters = category || organic || mainPrice || maxPrice;
+
+  useEffect(() => {
+    fetchProducts();
+  }, [category, organic, sort, page, mainPrice, maxPrice]);
+
+  return (
+    <div className="min-h-screen bg-app-cream">
+      <div className="max-w-7xl mx-auto px-4 sm:px-5 lg:px-6 py-5">
+        {/* breadcrumb */}
+        <nav className="flex items-center gap-2 text-sm text-app-text-light mb-6">
+          <Link to="/" className="hover:text-app-green transtion-colors">
+            <Home className="size-4" />
+          </Link>
+          <span>/</span>
+          <span className="text-app-green font-medium">
+            {activeCategory ? activeCategory.name : "All Products"}
+          </span>
+        </nav>
+        <div className="flex gap-8 xl:gap-10">
+          {/* Sidebar for Desktop only */}
+          <aside className="hidden lg:block w-64 shrink-0">
+            <div className="bg-white rounded-2xl p-4 sticky top-24">
+              <p>Filter</p>
+            </div>
+          </aside>
+          {/* Main Content */}
+          <main className="flex-1">
+            {/* header */}
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h1 className="text-2xl font-semibold text-app-green">
+                  {activeCategory ? activeCategory.name : "All Products"}
+                </h1>
+                <p className="text-sm text-app-text-light mt-0.5">
+                  {products.length} products found
+                </p>
+              </div>
+              <div className="flex flex-col lg:items-center gap-3">
+                {/* mobile filter toggle */}
+                <button
+                  onClick={() => setMobileFilterOpen(true)}
+                  className="lg:hidden flex items-center gap-2 px-3 py-2 hover:bg-app-cream transition-color">
+                  <SlidersHorizontalIcon className="size-4" /> Filters
+                </button>
+                {/* Sort */}
+                <div className="relative">
+                  <select
+                    value={sort}
+                    onChange={(e) => updateFilter("sort", e.target.value)}
+                    className="appearance-none pl-3 pr-8 py-2 text-sm bg-white rounded-xl border border-app-border focus:border-app-green outline-none cursor-pointer">
+                    <option value="">Newest</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_decs">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                    <option value="name">A to Z</option>
+                  </select>
+                  <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-app-text-light pointer-events-none" />
+                </div>
+              </div>
+            </div>
+            {/* Product Grid */}
+            {loading ? (
+              <p>Loading</p>
+            ) : products.length === 0 ? (
+              <div className="text-center py-16">
+                <p className="text-lg font-semibold text-app-green mb-2">
+                  No products found
+                </p>
+                <p className="text-sm text-app-text-light mb-4">
+                  Try adjusting your filters or search terms
+                </p>
+                <button
+                  onClick={clearFilter}
+                  className="px-5 py-2 text-sm font-medium bg-app-green text-white rounded-xl hover:bg-app-green-light transtion-colors">
+                  Clear Filters
+                </button>
+              </div>
+            ) : (
+              <div>product list</div>
+            )}
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Products;
