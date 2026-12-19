@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom"; 
 import type { Product } from "../types";
-import { categoriesData, dummyAddressData } from "../assets/assets";
+import { categoriesData, dummyProducts } from "../assets/assets";
 import { ChevronDown, Home, SlidersHorizontalIcon } from "lucide-react";
+import ProductCard from "../components/ProductCard";
 
 const Products = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -21,7 +22,7 @@ const Products = () => {
   const fetchProducts = async () => {
     setLoading(true);
     setProducts(
-      dummyAddressData.filter(
+      dummyProducts.filter(
         (prod) => prod.category === category || category === "",
       ),
     );
@@ -123,7 +124,11 @@ const Products = () => {
                 </button>
               </div>
             ) : (
-              <div>product list</div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 xl:gap-8">
+                {products.map((product)=>product.stock > 0 && (
+                  <ProductCard key={product._id} product={product}/>
+                ))}
+              </div>
             )}
           </main>
         </div>
