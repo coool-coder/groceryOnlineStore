@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom"; 
+import { Link, useSearchParams } from "react-router-dom";
 import type { Product } from "../types";
 import { categoriesData, dummyProducts } from "../assets/assets";
 import { ChevronDown, Home, SlidersHorizontalIcon } from "lucide-react";
@@ -125,8 +125,28 @@ const Products = () => {
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 xl:gap-8">
-                {products.map((product)=>product.stock > 0 && (
-                  <ProductCard key={product._id} product={product}/>
+                {products.map(
+                  (product) =>
+                    product.stock > 0 && (
+                      <ProductCard key={product._id} product={product} />
+                    ),
+                )}
+              </div>
+            )}
+
+            {/* pagination */}
+            {totalPages > 1 && (
+              <div className="flex-center gap-2 mt-16">
+                {Array.from({ length: totalPages }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      updateFilter("page", String(i + 1));
+                      scrollTo(0, 0);
+                    }}
+                    className={`size-9 rounded-lg text-sm font-medium transition-colors ${page === i + 1 ? "bg-app-green text-white" : "bg-white text-app-text-light hover:bg-app-cream"}`}>
+                    {i + 1}
+                  </button>
                 ))}
               </div>
             )}
