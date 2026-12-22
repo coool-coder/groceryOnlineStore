@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { Product } from "../types";
 import { categoriesData, dummyProducts } from "../assets/assets";
-import { ChevronDown, Home, SlidersHorizontalIcon } from "lucide-react";
+import { ChevronDown, Home, SlidersHorizontalIcon, XIcon } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import Loading from "../components/Loading";
 import Filter from "../components/Filter";
@@ -54,7 +54,9 @@ const Products = () => {
   }, [category, organic, sort, page, mainPrice, maxPrice]);
 
   return (
+    // div for the whole page including nav, aside, main and mobile filters
     <div className="min-h-screen bg-app-cream">
+      {/* div for main, aside and breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 sm:px-5 lg:px-6 py-5">
         {/* breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-app-text-light mb-6">
@@ -66,19 +68,20 @@ const Products = () => {
             {activeCategory ? activeCategory.name : "All Products"}
           </span>
         </nav>
+        {/* div for the main and aside */}
         <div className="flex gap-8 xl:gap-10">
           {/* Sidebar for Desktop only */}
           <aside className="hidden lg:block w-64 shrink-0">
             <div className="bg-white rounded-2xl p-4 sticky top-24">
-             <Filter
-               categories={categoriesData}
-               category={category}
-               minPrice={mainPrice}
-               maxPrice={maxPrice}
-               updateFilter={updateFilter}
-               clearFilter={clearFilter}
-               hasFilters={hasFilters}
-             />
+              <Filter
+                categories={categoriesData}
+                category={category}
+                minPrice={mainPrice}
+                maxPrice={maxPrice}
+                updateFilter={updateFilter}
+                clearFilter={clearFilter}
+                hasFilters={hasFilters}
+              />
             </div>
           </aside>
           {/* Main Content */}
@@ -163,6 +166,36 @@ const Products = () => {
           </main>
         </div>
       </div>
+      {/* mobile filters */}
+      {mobileFilterOpen && (
+        <>
+          <div
+            className="fixed inset-0 bg-black/40 z-50"
+            onClick={() => setMobileFilterOpen(false)}
+          />
+          <div className="fixed bottom-0 left-0 right-0 bg-white z-50 rounded-t-2xl max-h-[80vh] overflow-y-auto animate-slide-in-up">
+            <div className="flex items-center justify-between p-4 border-b border-app-border ">
+              <h3 className="text-lg font-semibold text-app-green">Filters</h3>
+              <button
+                onClick={() => setMobileFilterOpen(false)}
+                className="p-2 hover:bg-app-cream rounded-lg">
+                <XIcon className="size-5" />
+              </button>
+            </div>
+            <div className="p-4">
+              <Filter
+                categories={categoriesData}
+                category={category}
+                minPrice={mainPrice}
+                maxPrice={maxPrice}
+                updateFilter={updateFilter}
+                clearFilter={clearFilter}
+                hasFilters={hasFilters}
+              />
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 };
