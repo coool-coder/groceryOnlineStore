@@ -5,6 +5,7 @@ import { categoriesData, dummyProducts } from "../assets/assets";
 import { ChevronDown, Home, SlidersHorizontalIcon } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import Loading from "../components/Loading";
+import Filter from "../components/Filter";
 
 const Products = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -69,7 +70,15 @@ const Products = () => {
           {/* Sidebar for Desktop only */}
           <aside className="hidden lg:block w-64 shrink-0">
             <div className="bg-white rounded-2xl p-4 sticky top-24">
-              <p>Filter</p>
+             <Filter
+               categories={categoriesData}
+               category={category}
+               minPrice={mainPrice}
+               maxPrice={maxPrice}
+               updateFilter={updateFilter}
+               clearFilter={clearFilter}
+               hasFilters={hasFilters}
+             />
             </div>
           </aside>
           {/* Main Content */}
