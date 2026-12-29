@@ -37,6 +37,7 @@ const App = () => {
           <Route index element={<Home />} />
           <Route path="products" element={<Products />} />
           <Route path="products/:id" element={<ProductsPage />} />
+          <Route path="product/:id" element={<ProductsPage />} />
           <Route path="search" element={<SearchResults />} />
           <Route path="deals" element={<FlashDeals />} />
           {/* Protected routes */}
