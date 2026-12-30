@@ -13,7 +13,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { useState } from "react";
-import { dummyCartData, footerData } from "../assets/assets";
+import { footerData } from "../assets/assets";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
@@ -79,7 +79,7 @@ const Navbar = () => {
               className="relative p-2 rounded-xl"
               type="button"
               aria-label="Cart"
-              disabled>
+              onClick={() => setIsCartOpen(true)}>
               <ShoppingCartIcon className="size-5 text-zinc-900" />
               {cartCount > 0 && (
                 <span className="absolute top-0 right-0 size-4 bg-app-orange text-white text-[10px] rounded-full flex-center">

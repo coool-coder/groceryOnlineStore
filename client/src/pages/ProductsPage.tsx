@@ -4,23 +4,28 @@ import { useEffect, useState } from "react";
 import type { Product } from "../types";
 import { dummyProducts } from "../assets/assets";
 import Loading from "../components/Loading";
-import { ArrowLeftIcon, HomeIcon, LeafIcon, StarIcon } from "lucide-react";
-
+import {
+  ArrowLeftIcon,
+  HomeIcon,
+  LeafIcon,
+  Minus,
+  PlusIcon,
+  ShoppingCart,
+  StarIcon,
+} from "lucide-react";
 
 const ProductsPage = () => {
   const currency = import.meta.env.VITE_CURRENCY_SYMBOL || "$";
   const { id } = useParams();
   const navigate = useNavigate();
-  const { items, addToCart, updateQuantity, removeFromCart } = useCart();
+  const { items, addToCart, updateQuantity, setIsCartOpen } = useCart();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [localQuantity, setLocalQuantity] = useState(1);
 
   useEffect(() => {
     setLoading(true);
-    setLocalQuantity(1);
     window.scrollTo(0, 0);
     const product = dummyProducts.find((product) => product._id === id);
     setProduct(product!);
@@ -33,8 +38,15 @@ const ProductsPage = () => {
 
   const cartItem = items.find((item) => item.product._id === product._id);
   const inCart = !!cartItem;
-  const displayQuantity = inCart ? cartItem.quantity : localQuantity;
+  const displayQuantity = cartItem?.quantity ?? 0;
   const categoryLabel = product.category.replace(/-/g, " ");
+  const handleDecrease = () => {
+    updateQuantity(product._id, displayQuantity - 1);
+  };
+
+  const handleIncrease = () => {
+    addToCart(product, 1, false);
+  };
 
   return (
     <div className="min-h-screen">
@@ -150,6 +162,28 @@ const ProductsPage = () => {
                     Out of Stock
                   </span>
                 )}
+              </div>
+              {/* quantity and add to cart */}
+              <div className="flex items-center gap-3">
+                {/* quantity */}
+                <div className="flex items-center border border-app-border rounded-xl overflow-hidden">
+                  <button aria-label="Decrease quantity" disabled={!inCart} onClick={handleDecrease} className="p-3 hover:bg-app-cream transition-colors">
+                    <Minus className="size-4" />
+                  </button>
+                  <span className="px-5 text-sm font-semibold min-w-[40px] text-center">
+                    {displayQuantity}
+                  </span>
+                  <button aria-label="Increase quantity" onClick={handleIncrease} className="p-3 hover:bg-app-cream transition-colors">
+                    <PlusIcon className="size-4" />
+                  </button>
+                </div>
+                {/* add to cart */}
+                <button
+                  onClick={() => inCart ? setIsCartOpen(true) : addToCart(product)}
+                  className={`flex-1 py-3 font-semibold rounded-xl transition-colors flex-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] ${inCart ? "bg-app-cream text-app-green border border-app-green" : "bg-app-orange text-white hover:bg-app-orange-dark"}`}>
+                  <ShoppingCart />
+                  {inCart ? "View Cart" : "Add to Cart"}
+                </button>
               </div>
             </div>
           </div>
