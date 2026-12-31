@@ -1,9 +1,9 @@
+import { useSession } from "../context/SessionContext";
 import { useState } from "react";
 import { footerData, heroSectionData } from "../assets/assets";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   BikeIcon,
-  Loader2Icon,
   LockIcon,
   MailIcon,
   UserIcon,
@@ -12,13 +12,15 @@ const Login = () => {
   const [isLoginState, setIsLoginState] = useState(true);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [passsword, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [password, setPassword] = useState("");
+  const { setUser } = useSession();
+  const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.SubmitEvent) => {
+  const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
-    setLoading(true);
-    setTimeout(() => (window.location.href = "/"), 1000);
+    const displayName = isLoginState ? "" : name.trim();
+    setUser({ name: displayName || email.split("@")[0], email });
+    navigate("/", { replace: true });
   };
   return (
     <div className="min-h-screen flex">
@@ -104,7 +106,7 @@ const Login = () => {
                 <LockIcon className="absolute left-3.5 top-1/2-translate-y-1/2 size-4 text-app-text-light" />
                 <input
                   type="password"
-                  value={passsword}
+                  value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="**********"
@@ -112,8 +114,9 @@ const Login = () => {
                 />
               </div>
             </label>
-            <button type="submit" disabled={loading} className="flex-center w-full py-3 bg-green-950 text-white font-semibold rounded-md hover:bg-green-900 transition-colors disabled:opacity-50">
-              {loading ? <Loader2Icon className="animate-spin"/> : isLoginState ? "Sign In" : "Sign Up"}
+            <p className="text-xs text-app-text-light">Demo only. Use a sample password. It is never verified or saved.</p>
+            <button type="submit" className="flex-center w-full py-3 bg-green-950 text-white font-semibold rounded-md hover:bg-green-900 transition-colors disabled:opacity-50">
+              {isLoginState ? "Sign In" : "Sign Up"}
             </button>
           </form>
         </div>

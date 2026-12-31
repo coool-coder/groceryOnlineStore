@@ -1,3 +1,4 @@
+import { useSession } from "../context/SessionContext";
 import {
   ArrowUpRight,
   BikeIcon,
@@ -18,7 +19,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 const Navbar = () => {
-  const user: any = null;
+  const { user, setUser } = useSession();
   const {cartCount, setIsCartOpen} = useCart(); 
   const [searchQuery, setSearchQuery] = useState("");
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -33,6 +34,7 @@ const Navbar = () => {
 
   const handleLogout = ()=>{
     setUserMenuOpen(false);
+    setUser(null);
     navigate('/')
   }
 
@@ -90,7 +92,7 @@ const Navbar = () => {
             {/* User */}
             <div className="relative">
               {user ? (
-                <button onClick={()=>setUserMenuOpen(!userMenuOpen)} className="flex items-center gap-2 p-2">
+                <button aria-label="Account menu" aria-expanded={userMenuOpen} onClick={()=>setUserMenuOpen(!userMenuOpen)} className="flex items-center gap-2 p-2">
                   <div className="size-7 rounded-full bg-green-950 text-white flex-center">
                     {user.name.charAt(0).toUpperCase()}
                   </div>
@@ -136,20 +138,20 @@ const Navbar = () => {
                     )}
                     <div onClick={() => setUserMenuOpen(false)} >
                       {!user && (
-                        <Link to="./login" className="hidden md:flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-app-green rounded-full hover:bg-app-green-light transition-colors">
+                        <Link to="/login" className="dropdown-link">
                           <User2Icon size={16} />
                           Sign In
                         </Link>
                       )}
 
                       {user && (
-                        <Link to="./orders" className="dropdown-link">
+                        <Link to="/orders" className="dropdown-link">
                           <Package2Icon size={16} />
                           My Orders
                         </Link>
                       )}
                       {user && (
-                        <Link to="./orders" className="dropdown-link">
+                        <Link to="/addresses" className="dropdown-link">
                           <MapPinIcon size={16} />
                           Addresses
                         </Link>
