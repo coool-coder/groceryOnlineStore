@@ -1,3 +1,4 @@
+import type { ProductReview } from "../types";
 import { ClockIcon, LeafIcon, MailIcon, MapPinIcon, PhoneIcon, ShieldCheckIcon, TruckIcon } from "lucide-react";
 import { SiFacebook, SiInstagram, SiX } from "@icons-pack/react-simple-icons";
 import trackingTruck from "./images/icons/tracking-truck.svg";
@@ -427,3 +428,32 @@ export const dummyAdminDashboardData = {
   totalPartners: dummyDeliveryPartnerData.length,
   recentOrders: [...dummyDashboardOrdersData].sort((first, second) => second.updatedAt.localeCompare(first.updatedAt)),
 } as const;
+
+const highlights: Record<string, string> = {
+  "silver-wireless-headphones": "The cushions stay comfortable through a whole afternoon of calls.",
+  "canvas-everyday-tote": "It fits my laptop and lunch, and the handles sit comfortably on my shoulder.",
+  "speckled-ceramic-mug": "The glaze is lovely. This is the mug I reach for every morning.",
+  "botanical-face-oil": "The dropper makes it easy to use just a little at a time.",
+  "insulated-water-bottle": "My water was still cold at the end of a long hike.",
+  "wooden-building-blocks": "The pieces feel smooth and the colours are just as bright as pictured.",
+  "linen-hardcover-notebook": "The cover feels sturdy and the ribbon keeps my place between meetings.",
+  "extra-virgin-olive-oil": "A lovely peppery finish. I especially like it on fresh tomatoes.",
+};
+
+export function getDummyReviews(id: string): ProductReview[] {
+  const product = dummyProducts.find((item) => item._id === id);
+  if (!product) return [];
+
+  return [
+    { name: "Sneha T.", date: "2026-04-09", rating: 4, helpful: 11,
+      comment: "Good quality overall. The box arrived a little dented, but everything inside was fine." },
+    { name: "Rahul M.", date: "2026-04-05", rating: 5, helpful: 15,
+      comment: highlights[product.slug] },
+    { name: "Karan P.", date: "2026-03-29", rating: 5, helpful: 17,
+      comment: "Good value for the price. Packaging was neat and delivery was on time." },
+    { name: "Sneha T.", date: "2026-03-22", rating: 4, helpful: 11,
+      comment: "Exactly as described. I wish there were more size options." },
+    { name: "Ananya S.", date: "2026-03-08", rating: 5, helpful: 6,
+      comment: "Bought this as a gift and it was a hit. I am ordering another for myself." },
+  ];
+}
