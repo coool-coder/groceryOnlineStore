@@ -65,7 +65,7 @@ export interface DeliveryPartner {
     email: string;
     phone: string;
     avatar: string;
-    vehicleType: "bike" | "scooter" | "car";
+    vehicleType: "bike" | "scooter" | "car" | "van";
     isActive: boolean;
     createdAt: string;
 }

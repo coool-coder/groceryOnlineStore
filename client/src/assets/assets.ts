@@ -1,5 +1,13 @@
 import type { ProductReview } from "../types";
-import { ClockIcon, LeafIcon, MailIcon, MapPinIcon, PhoneIcon, ShieldCheckIcon, TruckIcon } from "lucide-react";
+import {
+  ClockIcon,
+  LeafIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+  ShieldCheckIcon,
+  TruckIcon,
+} from "lucide-react";
 import { SiFacebook, SiInstagram, SiX } from "@icons-pack/react-simple-icons";
 import trackingTruck from "./images/icons/tracking-truck.svg";
 import trackingDestination from "./images/icons/tracking-destination.svg";
@@ -52,43 +60,122 @@ export const imageAlt = {
   delivery_truck: "Courier handing a cardboard parcel to a customer",
   household_cleaning: "Cleaning bottles, a yellow sponge and a folded cloth",
   fresh_grocery_promo: "Pantry staples, towels and a ceramic mug",
-  category_photo_overview: "Overview of the eight Marketly shopping departments",
+  category_photo_overview:
+    "Overview of the eight Marketly shopping departments",
 } as const;
 
 export const heroSectionData = {
   title: "Shop from independent businesses",
-  description: "Discover everyday essentials and new finds from independent sellers.",
+  description:
+    "Discover everyday essentials and new finds from independent sellers.",
   hero_image: assets.hero_bg,
   mobileImage: assets.hero_mobile,
   alt: imageAlt.hero_bg,
   hero_features: [
-    { icon: TruckIcon, title: "Seller Shipping", desc: "Compare delivery options at checkout" },
-    { icon: LeafIcon, title: "Independent Sellers", desc: "Shop from independent businesses" },
-    { icon: ClockIcon, title: "Order Updates", desc: "Follow your order from your account" },
-    { icon: ShieldCheckIcon, title: "Secure Checkout", desc: "Pay through our checkout partner" },
+    {
+      icon: TruckIcon,
+      title: "Seller Shipping",
+      desc: "Compare delivery options at checkout",
+    },
+    {
+      icon: LeafIcon,
+      title: "Independent Sellers",
+      desc: "Shop from independent businesses",
+    },
+    {
+      icon: ClockIcon,
+      title: "Order Updates",
+      desc: "Follow your order from your account",
+    },
+    {
+      icon: ShieldCheckIcon,
+      title: "Secure Checkout",
+      desc: "Pay through our checkout partner",
+    },
   ],
 } as const;
 
 export const categoriesData = [
-  { slug: "electronics", name: "Electronics", image: electronicsCategory, alt: "Silver headphones and a compact wireless speaker" },
-  { slug: "fashion", name: "Fashion", image: fashionCategory, alt: "Canvas tote, scarf and folded cotton shirt" },
-  { slug: "home-and-living", name: "Home & Living", image: homeAndLivingCategory, alt: "Ceramic mug, linen napkin and a small vase" },
-  { slug: "beauty-and-health", name: "Beauty & Health", image: beautyAndHealthCategory, alt: "Glass dropper bottle, cream jar and soap" },
-  { slug: "sports-and-outdoors", name: "Sports & Outdoors", image: sportsAndOutdoorsCategory, alt: "Insulated water bottle, rolled mat and towel" },
-  { slug: "toys-and-hobbies", name: "Toys & Hobbies", image: toysAndHobbiesCategory, alt: "Colorful wooden blocks and a toy car" },
-  { slug: "books-and-stationery", name: "Books & Stationery", image: booksAndStationeryCategory, alt: "Linen notebook, pencil and stacked books" },
-  { slug: "food-and-drink", name: "Food & Drink", image: foodAndDrinkCategory, alt: "Olive oil, oats, figs and coffee beans" },
+  {
+    slug: "electronics",
+    name: "Electronics",
+    image: electronicsCategory,
+    alt: "Silver headphones and a compact wireless speaker",
+  },
+  {
+    slug: "fashion",
+    name: "Fashion",
+    image: fashionCategory,
+    alt: "Canvas tote, scarf and folded cotton shirt",
+  },
+  {
+    slug: "home-and-living",
+    name: "Home & Living",
+    image: homeAndLivingCategory,
+    alt: "Ceramic mug, linen napkin and a small vase",
+  },
+  {
+    slug: "beauty-and-health",
+    name: "Beauty & Health",
+    image: beautyAndHealthCategory,
+    alt: "Glass dropper bottle, cream jar and soap",
+  },
+  {
+    slug: "sports-and-outdoors",
+    name: "Sports & Outdoors",
+    image: sportsAndOutdoorsCategory,
+    alt: "Insulated water bottle, rolled mat and towel",
+  },
+  {
+    slug: "toys-and-hobbies",
+    name: "Toys & Hobbies",
+    image: toysAndHobbiesCategory,
+    alt: "Colorful wooden blocks and a toy car",
+  },
+  {
+    slug: "books-and-stationery",
+    name: "Books & Stationery",
+    image: booksAndStationeryCategory,
+    alt: "Linen notebook, pencil and stacked books",
+  },
+  {
+    slug: "food-and-drink",
+    name: "Food & Drink",
+    image: foodAndDrinkCategory,
+    alt: "Olive oil, oats, figs and coffee beans",
+  },
 ] as const;
 
 export const productImages = {
-  "silver-wireless-headphones": { src: silverWirelessHeadphones, alt: "Silver Wireless Headphones" },
-  "canvas-everyday-tote": { src: canvasEverydayTote, alt: "Canvas Everyday Tote" },
-  "speckled-ceramic-mug": { src: speckledCeramicMug, alt: "Speckled Ceramic Mug" },
+  "silver-wireless-headphones": {
+    src: silverWirelessHeadphones,
+    alt: "Silver Wireless Headphones",
+  },
+  "canvas-everyday-tote": {
+    src: canvasEverydayTote,
+    alt: "Canvas Everyday Tote",
+  },
+  "speckled-ceramic-mug": {
+    src: speckledCeramicMug,
+    alt: "Speckled Ceramic Mug",
+  },
   "botanical-face-oil": { src: botanicalFaceOil, alt: "Botanical Face Oil" },
-  "insulated-water-bottle": { src: insulatedWaterBottle, alt: "Insulated Water Bottle" },
-  "wooden-building-blocks": { src: woodenBuildingBlocks, alt: "Wooden Building Blocks" },
-  "linen-hardcover-notebook": { src: linenHardcoverNotebook, alt: "Linen Hardcover Notebook" },
-  "extra-virgin-olive-oil": { src: extraVirginOliveOil, alt: "Extra Virgin Olive Oil" },
+  "insulated-water-bottle": {
+    src: insulatedWaterBottle,
+    alt: "Insulated Water Bottle",
+  },
+  "wooden-building-blocks": {
+    src: woodenBuildingBlocks,
+    alt: "Wooden Building Blocks",
+  },
+  "linen-hardcover-notebook": {
+    src: linenHardcoverNotebook,
+    alt: "Linen Hardcover Notebook",
+  },
+  "extra-virgin-olive-oil": {
+    src: extraVirginOliveOil,
+    alt: "Extra Virgin Olive Oil",
+  },
 } as const;
 
 // Frontend demo fixtures. Prices use Singapore cents, matching the project brief.
@@ -175,22 +262,79 @@ const productFixtures = [
   },
 ] as const;
 
-
 const productDetails = {
-  "silver-wireless-headphones": { description: "Over-ear headphones with soft fabric cushions.", unit: "1 pair", stock: 18, originalPriceCents: 9900, rating: 4.8, reviewCount: 128 },
-  "canvas-everyday-tote": { description: "Canvas carryall with contrast handles.", unit: "1 bag", stock: 26, originalPriceCents: 2800, rating: 4.6, reviewCount: 94 },
-  "speckled-ceramic-mug": { description: "A warm coral mug with a speckled ceramic glaze.", unit: "1 mug", stock: 14, originalPriceCents: 1800, rating: 4.7, reviewCount: 76 },
-  "botanical-face-oil": { description: "Face oil in an amber glass dropper bottle.", unit: "30 mL", stock: 21, originalPriceCents: 2900, rating: 4.9, reviewCount: 63 },
-  "insulated-water-bottle": { description: "Insulated steel bottle with a carry-loop cap.", unit: "500 mL", stock: 16, originalPriceCents: 3600, rating: 4.7, reviewCount: 112 },
-  "wooden-building-blocks": { description: "A set of colorful geometric stacking blocks.", unit: "1 set", stock: 12, originalPriceCents: 3200, rating: 4.8, reviewCount: 58 },
-  "linen-hardcover-notebook": { description: "Clothbound notebook with an elastic closure and ribbon marker.", unit: "1 notebook", stock: 30, originalPriceCents: 1450, rating: 4.6, reviewCount: 47 },
-  "extra-virgin-olive-oil": { description: "Extra virgin olive oil in a green glass bottle.", unit: "500 mL", stock: 17, originalPriceCents: 2200, rating: 4.9, reviewCount: 82 },
+  "silver-wireless-headphones": {
+    description: "Over-ear headphones with soft fabric cushions.",
+    unit: "1 pair",
+    stock: 18,
+    originalPriceCents: 9900,
+    rating: 4.8,
+    reviewCount: 128,
+  },
+  "canvas-everyday-tote": {
+    description: "Canvas carryall with contrast handles.",
+    unit: "1 bag",
+    stock: 26,
+    originalPriceCents: 2800,
+    rating: 4.6,
+    reviewCount: 94,
+  },
+  "speckled-ceramic-mug": {
+    description: "A warm coral mug with a speckled ceramic glaze.",
+    unit: "1 mug",
+    stock: 14,
+    originalPriceCents: 1800,
+    rating: 4.7,
+    reviewCount: 76,
+  },
+  "botanical-face-oil": {
+    description: "Face oil in an amber glass dropper bottle.",
+    unit: "30 mL",
+    stock: 21,
+    originalPriceCents: 2900,
+    rating: 4.9,
+    reviewCount: 63,
+  },
+  "insulated-water-bottle": {
+    description: "Insulated steel bottle with a carry-loop cap.",
+    unit: "500 mL",
+    stock: 16,
+    originalPriceCents: 3600,
+    rating: 4.7,
+    reviewCount: 112,
+  },
+  "wooden-building-blocks": {
+    description: "A set of colorful geometric stacking blocks.",
+    unit: "1 set",
+    stock: 12,
+    originalPriceCents: 3200,
+    rating: 4.8,
+    reviewCount: 58,
+  },
+  "linen-hardcover-notebook": {
+    description:
+      "Clothbound notebook with an elastic closure and ribbon marker.",
+    unit: "1 notebook",
+    stock: 30,
+    originalPriceCents: 1450,
+    rating: 4.6,
+    reviewCount: 47,
+  },
+  "extra-virgin-olive-oil": {
+    description: "Extra virgin olive oil in a green glass bottle.",
+    unit: "500 mL",
+    stock: 17,
+    originalPriceCents: 2200,
+    rating: 4.9,
+    reviewCount: 82,
+  },
 } as const;
 
 const fixtureDate = "2026-11-27T09:00:00.000Z";
 
 export const dummyProducts = productFixtures.map((product) => {
-  const { description, unit, stock, originalPriceCents, rating, reviewCount } = productDetails[product.slug];
+  const { description, unit, stock, originalPriceCents, rating, reviewCount } =
+    productDetails[product.slug];
   return {
     ...product,
     _id: product.id,
@@ -203,7 +347,9 @@ export const dummyProducts = productFixtures.map((product) => {
     originalPrice: originalPriceCents / 100,
     compareAtCents: originalPriceCents,
     image: product.imageUrl,
-    discount: Math.round((1 - product.minPriceCents / originalPriceCents) * 100),
+    discount: Math.round(
+      (1 - product.minPriceCents / originalPriceCents) * 100,
+    ),
     rating,
     reviewCount,
     isOrganic: false,
@@ -217,7 +363,8 @@ export const deliveryPartnerLoginImage = assets.delivery;
 
 export const deliveryInfo = {
   title: "Delivery from independent sellers",
-  description: "Sellers ship their own orders. Review delivery charges at checkout and check your order details for tracking after dispatch.",
+  description:
+    "Sellers ship their own orders. Review delivery charges at checkout and check your order details for tracking after dispatch.",
   image: assets.delivery,
   imageAlt: imageAlt.delivery,
   ordersUrl: "/account/orders",
@@ -236,7 +383,8 @@ const brandName = "Marketly";
 export const footerData = {
   brand: {
     name: brandName,
-    description: "An online marketplace for everyday goods from independent businesses.",
+    description:
+      "An online marketplace for everyday goods from independent businesses.",
     socials: [
       { label: "Facebook", icon: SiFacebook, link: "#" },
       { label: "X", icon: SiX, link: "#" },
@@ -328,13 +476,39 @@ export const dummyDeliveryPartnerData = [
 ] as const;
 
 export const dummyAddressData = [
-  { _id: "demo-address-home", label: "Home", address: "10 Example Grove", city: "Singapore", state: "Singapore", zip: "000001", country: "SG", isDefault: true, lat: 1.30, lng: 103.85 },
-  { _id: "demo-address-work", label: "Work", address: "20 Example Walk", city: "Singapore", state: "Singapore", zip: "000002", country: "SG", isDefault: false, lat: 1.29, lng: 103.86 },
+  {
+    _id: "demo-address-home",
+    label: "Home",
+    address: "10 Example Grove",
+    city: "Singapore",
+    state: "Singapore",
+    zip: "000001",
+    country: "SG",
+    isDefault: true,
+    lat: 1.3,
+    lng: 103.85,
+  },
+  {
+    _id: "demo-address-work",
+    label: "Work",
+    address: "20 Example Walk",
+    city: "Singapore",
+    state: "Singapore",
+    zip: "000002",
+    country: "SG",
+    isDefault: false,
+    lat: 1.29,
+    lng: 103.86,
+  },
 ] as const;
 
-export const dummyCartData = dummyProducts.slice(0, 3).map((product) => ({ product, quantity: 1 }));
+export const dummyCartData = dummyProducts
+  .slice(0, 3)
+  .map((product) => ({ product, quantity: 1 }));
 
-const headphones = dummyProducts.find(({ slug }) => slug === "silver-wireless-headphones");
+const headphones = dummyProducts.find(
+  ({ slug }) => slug === "silver-wireless-headphones",
+);
 const tote = dummyProducts.find(({ slug }) => slug === "canvas-everyday-tote");
 if (!headphones || !tote) {
   throw new Error("The demo orders require the headphones and tote products.");
@@ -370,34 +544,58 @@ const orderFixtures = [
 ] as const;
 
 export const dummyDashboardOrdersData = orderFixtures.map((order) => {
-  const { id, orderNumber, product, quantity, deliveryFeeCents, taxCents } = order;
+  const { id, orderNumber, product, quantity, deliveryFeeCents, taxCents } =
+    order;
   const subtotalCents = product.minPriceCents * quantity;
   const totalCents = subtotalCents + deliveryFeeCents + taxCents;
-  const status = order.deliveredAt ? "Delivered" : "Shipped";
+  const status = order.deliveredAt
+  ? "Delivered"
+  : "Out for Delivery";
   const statusHistory = [
-    { _id: `${id}-paid`, status: "Paid", note: "Demo payment confirmed", timestamp: fixtureDate },
-    { _id: `${id}-shipped`, status: "Shipped", note: "Seller added tracking", timestamp: order.shippedAt },
+    {
+      _id: `${id}-paid`,
+      status: "Paid",
+      note: "Demo payment confirmed",
+      timestamp: fixtureDate,
+    },
+    {
+      _id: `${id}-shipped`,
+      status: "Shipped",
+      note: "Seller added tracking",
+      timestamp: order.shippedAt,
+    },
   ];
   if (order.deliveredAt) {
-    statusHistory.push({ _id: `${id}-delivered`, status, note: "Courier marked the parcel delivered", timestamp: order.deliveredAt });
+    statusHistory.push({
+      _id: `${id}-delivered`,
+      status,
+      note: "Courier marked the parcel delivered",
+      timestamp: order.deliveredAt,
+    });
   }
   return {
     _id: id,
     id,
     orderNumber,
     shippingAddress: order.address,
-    liveLocation: { lat: order.address.lat, lng: order.address.lng, updatedAt: order.deliveredAt ?? order.shippedAt },
+    liveLocation: {
+      lat: order.address.lat,
+      lng: order.address.lng,
+      updatedAt: order.deliveredAt ?? order.shippedAt,
+    },
     user: { _id: "demo-buyer", name: "Demo Buyer", email: "buyer@example.com" },
-    items: [{
-      _id: `${id}-item`,
-      product: product.id,
-      name: product.name,
-      image: product.image,
-      price: product.price,
-      unitPriceCents: product.minPriceCents,
-      quantity,
-      unit: product.unit,
-    }],
+    items: [
+      {
+        _id: `${id}-item`,
+        product: product.id,
+        name: product.name,
+        image: product.image,
+        price: product.price,
+        unitPriceCents: product.minPriceCents,
+        quantity,
+        unit: product.unit,
+      },
+    ],
     paymentMethod: "card",
     subtotalCents,
     deliveryFeeCents,
@@ -412,7 +610,7 @@ export const dummyDashboardOrdersData = orderFixtures.map((order) => {
     statusHistory,
     deliveryPartner: order.courier,
     trackingNumber: order.trackingNumber,
-    deliveryOtp: "",
+    deliveryOtp: order.deliveredAt ? "" : "482691",
     isPaid: true,
     createdAt: fixtureDate,
     updatedAt: order.deliveredAt ?? order.shippedAt,
@@ -426,18 +624,28 @@ export const dummyAdminDashboardData = {
   totalProducts: dummyProducts.length,
   outOfStock: dummyProducts.filter(({ inStock }) => !inStock).length,
   totalPartners: dummyDeliveryPartnerData.length,
-  recentOrders: [...dummyDashboardOrdersData].sort((first, second) => second.updatedAt.localeCompare(first.updatedAt)),
+  recentOrders: [...dummyDashboardOrdersData].sort((first, second) =>
+    second.updatedAt.localeCompare(first.updatedAt),
+  ),
 } as const;
 
 const highlights: Record<string, string> = {
-  "silver-wireless-headphones": "The cushions stay comfortable through a whole afternoon of calls.",
-  "canvas-everyday-tote": "It fits my laptop and lunch, and the handles sit comfortably on my shoulder.",
-  "speckled-ceramic-mug": "The glaze is lovely. This is the mug I reach for every morning.",
-  "botanical-face-oil": "The dropper makes it easy to use just a little at a time.",
-  "insulated-water-bottle": "My water was still cold at the end of a long hike.",
-  "wooden-building-blocks": "The pieces feel smooth and the colours are just as bright as pictured.",
-  "linen-hardcover-notebook": "The cover feels sturdy and the ribbon keeps my place between meetings.",
-  "extra-virgin-olive-oil": "A lovely peppery finish. I especially like it on fresh tomatoes.",
+  "silver-wireless-headphones":
+    "The cushions stay comfortable through a whole afternoon of calls.",
+  "canvas-everyday-tote":
+    "It fits my laptop and lunch, and the handles sit comfortably on my shoulder.",
+  "speckled-ceramic-mug":
+    "The glaze is lovely. This is the mug I reach for every morning.",
+  "botanical-face-oil":
+    "The dropper makes it easy to use just a little at a time.",
+  "insulated-water-bottle":
+    "My water was still cold at the end of a long hike.",
+  "wooden-building-blocks":
+    "The pieces feel smooth and the colours are just as bright as pictured.",
+  "linen-hardcover-notebook":
+    "The cover feels sturdy and the ribbon keeps my place between meetings.",
+  "extra-virgin-olive-oil":
+    "A lovely peppery finish. I especially like it on fresh tomatoes.",
 };
 
 export function getDummyReviews(id: string): ProductReview[] {
@@ -445,15 +653,43 @@ export function getDummyReviews(id: string): ProductReview[] {
   if (!product) return [];
 
   return [
-    { name: "Sneha T.", date: "2026-04-09", rating: 4, helpful: 11,
-      comment: "Good quality overall. The box arrived a little dented, but everything inside was fine." },
-    { name: "Rahul M.", date: "2026-04-05", rating: 5, helpful: 15,
-      comment: highlights[product.slug] },
-    { name: "Karan P.", date: "2026-03-29", rating: 5, helpful: 17,
-      comment: "Good value for the price. Packaging was neat and delivery was on time." },
-    { name: "Sneha T.", date: "2026-03-22", rating: 4, helpful: 11,
-      comment: "Exactly as described. I wish there were more size options." },
-    { name: "Ananya S.", date: "2026-03-08", rating: 5, helpful: 6,
-      comment: "Bought this as a gift and it was a hit. I am ordering another for myself." },
+    {
+      name: "Sneha T.",
+      date: "2026-04-09",
+      rating: 4,
+      helpful: 11,
+      comment:
+        "Good quality overall. The box arrived a little dented, but everything inside was fine.",
+    },
+    {
+      name: "Rahul M.",
+      date: "2026-04-05",
+      rating: 5,
+      helpful: 15,
+      comment: highlights[product.slug],
+    },
+    {
+      name: "Karan P.",
+      date: "2026-03-29",
+      rating: 5,
+      helpful: 17,
+      comment:
+        "Good value for the price. Packaging was neat and delivery was on time.",
+    },
+    {
+      name: "Sneha T.",
+      date: "2026-03-22",
+      rating: 4,
+      helpful: 11,
+      comment: "Exactly as described. I wish there were more size options.",
+    },
+    {
+      name: "Ananya S.",
+      date: "2026-03-08",
+      rating: 5,
+      helpful: 6,
+      comment:
+        "Bought this as a gift and it was a hit. I am ordering another for myself.",
+    },
   ];
 }
