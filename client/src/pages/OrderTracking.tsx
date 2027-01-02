@@ -140,7 +140,9 @@ const OrderTracking = () => {
               </h3>
               <div className="space-y-3">
                 {order?.items.map((item, i) => (
-                  <div key={i} className="flex justify-between items-center gap-3">
+                  <div
+                    key={i}
+                    className="flex justify-between items-center gap-3">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -161,6 +163,8 @@ const OrderTracking = () => {
                   </div>
                 ))}
               </div>
+
+              {/* Subtotal */}
               <div className="mt-4 pt-3 border-t border-app-border space-y-1.5 text-sm">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
@@ -169,12 +173,32 @@ const OrderTracking = () => {
                     {order?.subtotal.toFixed(2)}
                   </span>
                 </div>
+
+                {/* Delivery Fee */}
                 <div className="flex justify-between">
                   <span>Delivery</span>
                   <span>
-                    {}
+                    {order?.deliveryFee === 0
+                      ? "Free"
+                      : `${currency}${order?.deliveryFee.toFixed(2)}`}
+                  </span>
+                </div>
+
+                {/* Tax */}
+                <div className="flex justify-between">
+                  <span>Tax</span>
+                  <span>
                     {currency}
-                    {order?.subtotal.toFixed(2)}
+                    {order?.tax.toFixed(2)}
+                  </span>
+                </div>
+
+                {/* Price */}
+                <div className="flex justify-between pt-2 border-t border-app-border font-semibold text-app-green">
+                  <span>Price</span>
+                  <span>
+                    {currency}
+                    {order?.total.toFixed(2)}
                   </span>
                 </div>
               </div>
